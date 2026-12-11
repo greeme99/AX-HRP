@@ -42,9 +42,11 @@
 ### 외부 요청 상태
 | # | 대상 | 내용 | 상태 |
 |---|---|---|---|
-| X1 | 플랫폼 팀 | `hrp:admin`, `hrp:supervisor` 역할, HRP Keycloak 클라이언트 | 미발송 |
-| X2 | AX-AMP | `GET /api/v1/amp/workflows/delegations?empNo&date` | 미발송 |
-| X3 | CoWork | C1~C4 HRP ADR | 미발송 |
+| X1 | 플랫폼 팀 | `hrp:admin`, `hrp:supervisor` 역할, HRP API audience | 초안 작성(`docs/requests/X1_*`), 미발송 |
+| X2 | AX-AMP | `GET /api/v1/amp/workflows/delegations?empNo&date` | 초안 작성(`docs/requests/X2_*`), 미발송 |
+| X3 | CoWork | C1~C4 HRP ADR | 초안 작성(`docs/requests/X3_*`), 미발송. 승인 전 P1 보류 |
+
+- HRP 웹은 레지스트리상 공유 클라이언트 `ax-platform-web`을 쓴다. X1은 전용 클라이언트 대신 audience `ax-hrp-api` mapper를 권장안으로 요청했다.
 
 ### 미해결
 - P0 라우트별 허용 역할 표(`checklist.md` §1)는 초안이다. 구현 전 확정이 필요하다.

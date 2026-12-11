@@ -142,6 +142,8 @@ MVP는 P0~P2다.
 | X2 | AX-AMP | `GET /api/v1/amp/workflows/delegations?empNo&date` 조회 API | P2 | 부서장 규칙(R3)만 적용 |
 | X3 | CoWork | C1~C4 HRP ADR 추가 | P1 착수 전 | P0만 진행, P1 이후 보류 |
 
+요청서 초안은 `docs/requests/`에 있다(X1 `REQ-HRP-IAM-001`, X2 `REQ-HRP-AMP-001`, X3 `REQ-HRP-ADR-001`). 발송은 사용자가 수행한다.
+
 ## 7. 리스크
 
 - **급여·세무 정확성**: AI 생성 산식 오류 위험. Rule 값은 HR 담당자 검수 후 적용하고 결과는 ERP 대사로 확인한다.
