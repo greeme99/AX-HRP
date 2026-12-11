@@ -2,6 +2,25 @@
 
 작업 중 확인한 사실·결정·미해결 사항을 누적한다. 최신 항목을 위에 둔다.
 
+## 2026-12-11 — P0 구현
+
+### 결정
+- HRP 화면 원본은 `AX-HRP/portal`이다. `all-in-one-portal/hrp.html`·`hrp/`로 동기화하고 AX-Platform에 별도 커밋한다.
+- 프론트 JS 폴더는 계획의 `js/` 대신 `hrp/`를 쓴다(:3010 공유 디렉터리 충돌 방지).
+
+### 확인한 사실
+- 실제 서비스 화면은 `all-in-one-portal/hrp.html`(:3010, `index.html`이 `./hrp.html` 링크)이다. :3013 서버는 기동 스크립트에 없다.
+- 공통 셸 9규칙은 `ax-common.js`가 자동 장착한다(AX-EP 버튼, 알림, 사용자 메뉴, 최근 메뉴 확인). 원본 수정은 IMP 담당만 한다(규칙집 §4.3).
+- `mother-portal.css`는 1024px 이하에서 사이드바를 숨긴다(기존 동작).
+- `ax-claims` 스코프에 `plant_codes` 클레임이 있다. R2는 DB 판정을 유지한다.
+- `cargo clippy -- -D warnings`는 변경 전부터 실패한다(8건: `Err` 변형 과대 6, `else if` 누락 1, Claims 필드 미사용 1). 앞선 "통과" 보고는 출력 잘림에 따른 오판이었다.
+
+### 보안 검토 (security-reviewer)
+- 경로 변형·CORS preflight·403 본문으로 우회하거나 정보가 새는 경로는 없다.
+- 반영: HEAD를 GET 정책으로 처리, 403 거부 시 `tracing::warn!`(sub, method, path) 기록.
+- P2 이관: `hrp:supervisor`가 `GET /employees`로 전 직원 연락처·`keycloakUserId`를 조회한다. `company_code`·부서 범위 필터와 응답 필드 축소가 필요하다.
+- 향후 `.nest()`나 경로 파라미터 라우트를 추가하면 역할 표 조회를 `MatchedPath` 기준으로 바꾼다.
+
 ## 2026-12-11 — P0 착수 준비
 
 ### 확정 결정

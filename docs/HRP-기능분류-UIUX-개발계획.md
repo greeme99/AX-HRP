@@ -95,12 +95,15 @@ Keycloak 역할명은 realm 규칙(`모듈:등급`)을 따른다. 판정은 API 
 
 ```
 portal/
-  hrp.html          # 셸 + 4탭 골격
+  hrp.html          # 셸 + 4탭 골격 (#<탭>/<하위메뉴> 해시 딥링크)
   mother-portal.css
-  js/
+  hrp/              # :3010 공유 디렉터리 충돌 방지를 위해 hrp/ 폴더 사용
     api.js          # fetch 래퍼(Bearer, Problem 응답 처리)
-    home.js  hrm-org.js  hrm-att.js  hrm-pay.js  hrd.js  analytics.js
+    shell.js        # 4탭·LNB 전환, aria-current, data-ax-current-menu
+    hrm.js          # HRM 화면 동작. 이후 탭별 파일은 기능이 생길 때 추가
 ```
+
+원본은 `AX-HRP/portal`이다. 반영 시 `AX-Platform/platform/apps/all-in-one-portal/`의 `hrp.html`과 `hrp/`로 복사하고 AX-Platform 저장소에 별도 커밋한다(2026-12-11 결정).
 
 ## 4. 데이터·API 영향
 
