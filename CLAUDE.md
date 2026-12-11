@@ -31,3 +31,7 @@ wsl -d Ubuntu -- bash -lc 'cd ~/workspace/AX-EP/AX-HRP/services/ax-hrp && cargo 
 - 응답 JSON 키는 camelCase, `{"success":..., "data":...}` 형태 유지.
 - 스키마 변경은 새 마이그레이션 파일 추가. 기존 마이그레이션 수정 금지.
 - API 변경 시 `openapi.yaml` 동시 갱신.
+
+## Compact instructions
+- 보존: 변경 파일 경로, cargo test/clippy 결과, 결정사항, 미해결 TODO. 버림: 탐색 로그, 빌드 전체 출력.
+- 무관한 작업 전환 시 /compact 대신 /clear. cargo 장문 출력은 서브에이전트로 격리.
