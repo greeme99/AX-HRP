@@ -22,6 +22,7 @@ AX-HRP는 인사·조직·근태·급여 마스터(SSOT)를 총괄하는 포털(
 | `PORT` | 아니오 | `4130` |
 | `KEYCLOAK_ISSUER` | 아니오 | `http://localhost:8081/realms/ax-enterprise` |
 | `ARCHIVE_URL` | 아니오 | `http://127.0.0.1:4050/api/v1/internal/events/archive` |
+| CORS_ORIGINS | 아니오 | http://localhost:3010,http://localhost:3013 |
 
 빌드와 테스트는 WSL 안에서 실행한다(Windows `\\wsl.localhost` 경로에서 직접 빌드하지 않는다).
 
